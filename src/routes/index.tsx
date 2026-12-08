@@ -241,6 +241,9 @@ function App() {
         {/* Native Banner — abaixo da roleta, antes do rodapé */}
         <NativeBanner />
 
+        {/* Banner iframe 320x50 */}
+        <IframeAdBanner />
+
         <section className="mt-8 text-center" aria-labelledby="roulette-intro">
           <h1 id="roulette-intro" className="font-display text-2xl font-bold text-foreground">Roleta da Fralda</h1>
           <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">Dividir os cuidados pode deixar a rotina mais leve. A Roleta da Fralda sorteia quem assume a próxima troca entre os cuidadores disponíveis, como uma brincadeira em família. O bem-estar do bebê vem primeiro: não adie uma troca necessária e combine a divisão das tarefas com carinho.</p>
@@ -1196,6 +1199,40 @@ function NativeBanner() {
   return (
     <div className="mx-auto mt-8 flex w-full max-w-3xl justify-center px-4">
       <div id="container-b7e3363eb5e78bd0faaac40915f3ac93" className="w-full" />
+    </div>
+  );
+}
+
+function IframeAdBanner() {
+  const ref = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+
+    (window as unknown as { atOptions?: unknown }).atOptions = {
+      key: "366bcc55df9331a90a9468f40d846578",
+      format: "iframe",
+      height: 50,
+      width: 320,
+      params: {},
+    };
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src =
+      "https://www.highperformanceformat.com/366bcc55df9331a90a9468f40d846578/invoke.js";
+    el.appendChild(script);
+
+    return () => {
+      script.remove();
+      delete (window as unknown as { atOptions?: unknown }).atOptions;
+    };
+  }, []);
+
+  return (
+    <div className="mx-auto mt-6 flex w-full max-w-xs justify-center px-4">
+      <div ref={ref} className="w-[320px] max-w-full" style={{ minHeight: 50 }} />
     </div>
   );
 }
