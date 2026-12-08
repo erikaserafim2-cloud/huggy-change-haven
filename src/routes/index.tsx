@@ -1220,8 +1220,8 @@ function IframeAdBanner() {
 
     const script = document.createElement("script");
     script.async = true;
-    script.src =
-      "https://www.highperformanceformat.com/366bcc55df9331a90a9468f40d846578/invoke.js";
+    script.setAttribute("data-cfasync", "false");
+    script.src = "https://bauval.org/22/366bcc55df9331a90a9468f40d846578";
     el.appendChild(script);
 
     return () => {
